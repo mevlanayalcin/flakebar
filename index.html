@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flakebar — Bend the weather, grow a snow crystal</title>
+<meta name="description" content="A live snow crystal weather station. Bend temperature and humidity to grow Nakaya-style snow crystals — the crystal holds up to ten layers of changing weather.">
+<meta name="theme-color" content="#07131f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307131f'/%3E%3Cg stroke='%237fe3ff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M16 5v22M6.5 10.5l19 11M25.5 10.5l-19 11'/%3E%3Cpath d='M13 7l3 2.4L19 7M13 25l3-2.4 3 2.4M8 14l.6-3.6M24 14l-.6-3.6M8 18l.6 3.6M24 18l-.6 3.6' stroke-width='1.6'/%3E%3C/g%3E%3C/svg%3E">
+<meta property="og:url" content="https://mevlanayalcin.github.io/flakebar/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Flakebar — Bend the weather, grow a snow crystal">
+<meta property="og:description" content="A live snow crystal weather station. Bend temperature and humidity to grow Nakaya-style snow crystals — the crystal holds up to ten layers of changing weather.">
+<meta property="og:image" content="https://mevlanayalcin.github.io/flakebar/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flakebar — Bend the weather, grow a snow crystal">
+<meta name="twitter:description" content="A live snow crystal weather station. Bend temperature and humidity to grow Nakaya-style snow crystals — the crystal holds up to ten layers of changing weather.">
+<meta name="twitter:image" content="https://mevlanayalcin.github.io/flakebar/og.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="dots"></span><span class="vignette"></span></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Flakebar home">
+    <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M16 4v24M5.6 10l20.8 12M26.4 10L5.6 22"/><path d="M12.6 6.4L16 9l3.4-2.6M12.6 25.6L16 23l3.4 2.6" stroke-width="1.8"/></g></svg>
+    <span class="word">FLAKEBAR</span>
+  </a>
+  <p class="tagline">Bend the weather. Watch a snow crystal grow.</p>
+  <a class="pill" href="https://agent.minimax.io" target="_blank" rel="noopener">Built with MiniMax Code</a>
+</header>
+
+<main class="wrap">
+  <section class="stage-col" aria-label="Crystal stage">
+    <div class="stage" id="stage">
+      <canvas id="crystal" aria-label="Live snow crystal preview. Use the controls to change temperature and humidity."></canvas>
+      <div class="specks" aria-hidden="true"></div>
+      <p id="stageCaption" class="caption">STAGE · 6-FOLD SYMMETRY · 2.0 MM FIELD</p>
+    </div>
+    <div class="readout" aria-live="polite">
+      <h1 id="crystalName" class="crystal-name">Fern dendrite</h1>
+      <p id="readoutLine" class="readout-line">−15.0 °C · 82% RH · seed 4F2A</p>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="Weather controls">
+    <div class="control">
+      <div class="control-head">
+        <label for="temp" class="label">Temperature</label>
+        <output id="tempOut" for="temp" class="big">−15.0 °C</output>
+      </div>
+      <input id="temp" class="range range-temp" dir="rtl" type="range" min="-30" max="-1" step="0.5" value="-15"
+             aria-valuetext="−15.0 degrees Celsius">
+      <div class="ticks ticks-temp" aria-hidden="true">
+        <span style="--p:0%">−1</span><span style="--p:13.79%">−5</span><span style="--p:31.03%">−10</span><span style="--p:48.28%">−15</span><span style="--p:72.41%">−22</span><span style="--p:100%">−30</span>
+      </div>
+    </div>
+
+    <div class="control">
+      <div class="control-head">
+        <label for="hum" class="label">Humidity</label>
+        <output id="humOut" for="hum" class="big">82% RH</output>
+      </div>
+      <input id="hum" class="range range-hum" type="range" min="0" max="100" step="1" value="82"
+             aria-valuetext="82 percent relative humidity">
+      <div class="ends" aria-hidden="true"><span>dry</span><span>saturated</span></div>
+    </div>
+
+    <div class="map-block">
+      <p class="label map-title" id="mapTitle">NAKAYA MORPHOLOGY MAP · TAP TO SET THE SKY</p>
+      <svg id="map" class="map" viewBox="0 0 600 160" role="slider" tabindex="0"
+           aria-labelledby="mapTitle" aria-valuemin="-30" aria-valuemax="-1" aria-valuenow="-15"
+           aria-valuetext="−15 degrees Celsius, 82 percent humidity. Arrow keys adjust temperature; hold Shift to adjust humidity.">
+        <defs>
+          <linearGradient id="mapFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#0b1c2e"/><stop offset="1" stop-color="#08182a"/>
+          </linearGradient>
+        </defs>
+        <rect x="0" y="0" width="600" height="160" rx="10" fill="url(#mapFade)"/>
+        <g id="mapBands"></g>
+        <g id="mapGrid" stroke="rgba(127,227,255,0.12)" stroke-width="1"></g>
+        <g id="mapAxis" fill="#b8f2ff" font-size="10" font-family="inherit"></g>
+        <g id="mapCursor">
+          <line id="curX" x1="0" y1="22" x2="0" y2="124" stroke="rgba(234,249,255,0.35)" stroke-width="1"/>
+          <line id="curY" x1="42" y1="0" x2="584" y2="0" stroke="rgba(234,249,255,0.35)" stroke-width="1"/>
+          <circle id="curRing" r="9" fill="none" stroke="#ffb454" stroke-width="1.4" opacity="0.7"/>
+          <circle id="curDot" r="5" fill="#ffb454" stroke="#07131f" stroke-width="1.5"/>
+        </g>
+      </svg>
+      <div class="map-legend" aria-hidden="true">
+        <span><i style="background:rgba(127,227,255,0.10)"></i>plates</span>
+        <span><i style="background:rgba(127,227,255,0.28)"></i>needles</span>
+        <span><i style="background:rgba(184,242,255,0.20)"></i>columns</span>
+        <span><i style="background:rgba(127,227,255,0.46)"></i>dendrites</span>
+      </div>
+    </div>
+
+    <div class="chips" id="chips" role="group" aria-label="Presets"></div>
+
+    <div class="actions">
+      <button id="shuffle" class="btn btn-primary" type="button">Shuffle the sky</button>
+      <button id="save" class="btn" type="button">Save PNG</button>
+      <button id="copy" class="btn" type="button">Copy link</button>
+    </div>
+    <p id="toast" class="toast" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Real snow crystals follow the Nakaya morphology diagram — temperature sets the habit, humidity sets the branching. Shapes are stylized for clarity.</p>
+  <p class="fine">Built with MiniMax Code CLI · <a href="https://agent.minimax.io" target="_blank" rel="noopener">agent.minimax.io</a></p>
+</footer>
+<div id="srLive" class="sr-only" aria-live="polite"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
